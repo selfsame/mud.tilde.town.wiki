@@ -19,6 +19,6 @@ The 'extends' component is a list of id strings of other entities that are merge
   "weight": 0.2}
 ```
 
-files called "_base_.json" are automatically inherited by every file in the current and child directories, facilitating structural organization.
+files called "\_base\_.json" are automatically inherited by every file in the current and child directories, facilitating structural organization.
 
 
