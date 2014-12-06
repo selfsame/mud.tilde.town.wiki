@@ -1,4 +1,6 @@
-```dice.roll(d)```
+'''
+dice.roll(d)
+'''
 
 Parses strings with "4d5+6" format and returns the roll.
 
