@@ -24,9 +24,9 @@ files called "\_base\_.json" are automatically inherited by every file in the cu
 ```
 edit/
    entities/
-     _base_.json
+     _base_.json (A)
       mammals/
-        _base_.json
-        cow.json (auto inherits the two \_base\_.json files)
+        _base_.json (B)
+        cow.json (auto inherits [A B])
 ```
     
