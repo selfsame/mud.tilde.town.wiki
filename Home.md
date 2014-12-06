@@ -2,12 +2,20 @@
 
 **structure**
 
+[server.py](server)
+
 [dialogue classes](dialogues)
 
-**entities**
+**entities and components**
 
 [entity .json](json)
 
 [data, entity datatypes, and entity instances](entities)
 
 [component functions](components)
+
+**the parse module**
+
+[dice](dice)
+
+[string templates](templates)
