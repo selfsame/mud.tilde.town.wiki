@@ -1,10 +1,10 @@
 account save data is json in the following format:
 
 ```json
-{'name':'sam',
-'password':'encryptedstuff',
-'salt':'randomsalt',
-'characters':[{'firstname':'shadowfire'}]}
+{"name":"sam",
+"password":"encryptedstuff",
+"salt":"randomsalt",
+"characters":[{"firstname":"shadowfire"]}
 ```
 
 Once a account is created or a login verified, the loaded save file is attached to the client.account property.
