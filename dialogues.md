@@ -13,7 +13,7 @@ class MyDialogue(Dialogue):
     if s in ["bananna", "orange"]:
       self.fruit = s
       self.con.sendLine("good choice!")
-      #you can exit the dialogue by returning false or setting self.done = True
+      #you can exit the dialogue by returning False
       return False
     if s == "apple":
       #the dialogue can change it's state
@@ -32,3 +32,5 @@ Dialogues can be activated by a method on the client connection instance
   #the dialogue can be activated by a method on the client connection instance
   con.add_dialogue(MyDialogue(con))
 ```
+
+Dialogues can instantiate other dialogues via their self.con pointer!
