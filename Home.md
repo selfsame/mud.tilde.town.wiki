@@ -6,11 +6,11 @@
 
 [dialogue classes](dialogues)
 
-[player/save.json format](accounts)
+[account json format](accounts)
 
 **entities and components**
 
-[entity .json](json)
+[entity json format](json)
 
 [data, entity datatypes, and entity instances](entities)
 
