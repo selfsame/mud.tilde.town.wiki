@@ -2,4 +2,4 @@
 
 **structure**
 
-dialogues
+[dialogue classes](./dialogues.html)
