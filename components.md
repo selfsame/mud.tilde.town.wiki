@@ -1,4 +1,6 @@
-The components module contains certain .py files for component behavior, component names are used to discover and call corresponding functions.
+The components that we combine into entities are simple name:data associations declared in the .json. 
+
+The ```components``` module contains certain .py files for implementing component behavior, component names are used to discover and call corresponding functions.
 
 ## construct.py
 
@@ -6,7 +8,7 @@ When an entity is initialized, component constructor functions are found and cal
 
 [construct.py](https://github.com/selfsame/mud.tilde.town/blob/master/src/components/construct.py)
 
-The constructor functions take 1 arg (the value of the component) and return the transformed value.
+The constructor functions take 1 arg (the value of the component) and return the transformed value. (an example is rolling the maxhp for entities)
 
 ## actions.py
 
