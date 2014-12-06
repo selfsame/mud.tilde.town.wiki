@@ -16,6 +16,14 @@
 
 [component functions](components)
 
+**semantic game conventions**
+
+[nouns](nouns)
+
+[verbs](verbs)
+
+[scope](scope)
+
 **the parse module**
 
 [dice](dice)
