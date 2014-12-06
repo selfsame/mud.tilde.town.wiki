@@ -2,7 +2,7 @@
 
 **structure**
 
-[dialogue classes](./dialogue)
+[dialogue classes](dialogues)
 
 **entities**
 
