@@ -1,6 +1,6 @@
 The components that we combine into entities are simple name:data associations declared in the .json. 
 
-The ```components``` module contains certain .py files for implementing component behavior, component names are used to discover and call corresponding functions.
+The ```components``` module contains certain .py files for adding functions to implement the component behavior, component names are used to discover and call their corresponding functions.
 
 ## construct.py
 
