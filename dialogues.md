@@ -3,6 +3,7 @@ Dialogue classes are state machines that intercept input from the client connect
 
 ```python
 from dialogue import *
+
 class MyDialogue(Dialogue):
   def initial(self):
     #this message will be sent to client when client.add_dialogue(instance) is called
@@ -24,4 +25,10 @@ class MyDialogue(Dialogue):
     #self.done is an alternate way to end if you want to return a message instead of False
     self.done = True
     return "You like "+s" apples"
+```
+
+Dialogues can be activated by a method on the client connection instance
+```python
+  #the dialogue can be activated by a method on the client connection instance
+  con.add_dialogue(MyDialogue(con))
 ```
