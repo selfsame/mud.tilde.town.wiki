@@ -18,6 +18,7 @@ def look_entity(e, n):
   m = e['name']+" looks at "+n['name']
   send_room(e['located'], m)
 ```
+Action handlers take two args, the acting entity and a target.  An action will find all relevant component handlers, they must compose in tandem to the desired behavior.
 
 ## serialize.py
 
