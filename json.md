@@ -10,6 +10,8 @@ The format of the data is a map(dict) of component name to component data
   "weight": 1.2}
 ```
 
+The only required component is the 'id', which should have a unique string value.
+
 The 'extends' component is a list of id strings of other entities that are merged into the new entity.
 ```json
 {"id": "mouse",
