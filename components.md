@@ -1,0 +1,19 @@
+The components module contains certain .py files for component behavior, component names are used to discover and call corresponding functions.
+
+When an entity is initialized, component constructor functions are found and called:
+[construct.py](https://github.com/selfsame/mud.tilde.town/blob/master/src/components/construct.py)
+The constructor functions take 1 arg (the value of the component) and return the transformed value.
+
+Actions are a proxy for functions on entities.  The functions in actions.py are a combination of the action name and component name:
+[construct.py](https://github.com/selfsame/mud.tilde.town/blob/master/src/components/actions.py)
+```python
+def look_entity(e, n):
+  m = e['name']+" looks at "+n['name']
+  send_room(e['located'], m)
+```
+
+
+
+These are called before instances are serialized to .json (if there is non serializable data, convert it here):
+[serialize.py](https://github.com/selfsame/mud.tilde.town/blob/master/src/components/serialize.py)
+They take 1 arg of component value and return transformed value.
