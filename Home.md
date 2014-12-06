@@ -6,8 +6,8 @@
 
 **entities**
 
-[entity .json](./json)
+[entity .json](json)
 
-[data, entity datatypes, and entity instances](./entities)
+[data, entity datatypes, and entity instances](entities)
 
-[component functions](./components)
+[component functions](components)
