@@ -14,6 +14,8 @@
 
 [data, entity datatypes, and entity instances](entities)
 
+[actions](actions)
+
 [component functions](components)
 
 **semantic game conventions**
