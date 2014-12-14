@@ -28,7 +28,10 @@ def check_scope(a):
   return inv + res
 ```
 
-game.verbs module does some decent parsing using regex to find the verb, noun(s), strip articles, and find 'within' and 'adverb' connections between the predicates (the subject is basically always the player for input commands)
+## game.verbs 
+This module does some decent parsing using regex to find the verb, noun(s), strip articles, and find 'within' and 'adverb' connections between the predicates (the subject is basically always the player for input commands)
+
+Further refinements could make adding new patterns and parsed output formats more programatic.
 
 ```python
 tests = ["look", "look at coin in the box", 
