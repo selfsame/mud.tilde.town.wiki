@@ -3,7 +3,7 @@ Verbs represent player commands.
 You can register a verb like this:
 ```python
 # register takes a name, regex, and map of special verb forms
-verbs.register("sleep", "sleep|doze|snooze|zz", {"past":"slept", "present": "sleeps", "progressive":"sleeping"})
+verbs.register("sleep", "sleep|doze|snooze|zz", {"past":"slept", "progressive":"sleeping"})
 ```
 
 Player commands that match a verb regex will call the verb name as an action.
