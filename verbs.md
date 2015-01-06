@@ -2,7 +2,7 @@ Verbs represent player commands.
 
 You can register a verb like this:
 ```python
-# register takes a name, regex, and map of special verb forms
+# register takes a name, regex, and optional map of special verb forms
 verbs.register("sleep", "sleep|doze|z", {"past":"slept", "progressive":"sleeping"})
 ```
 
