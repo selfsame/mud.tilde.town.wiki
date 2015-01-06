@@ -1,22 +1,58 @@
 # actions module
 [actions](https://github.com/selfsame/mud.tilde.town/blob/master/src/actions)
 
-Actions are named functions that dispatch on lifecycle, arity, and argument predicate function evaluation.
+Actions are named functions that dispatch on lifecycle, arity, and argument predicate function checks. They and are used as often as possible whenever functions handle 'game' behavior or operate on entities.
+
+Actions are modelled after the functions/actions/rulebooks of the [inform7 language](http://www.plover.net/~pscion/inform7.html#actions).
+
+Multiple actions of the same name can be declared for specific situations, declared in a order that covers general use first with cascading refinements. 
 
 ```python
-@before
-@given(human, animal)
-def interact(a, b):
-    print name(a), "pets the", name(b)
+@action
+@given(entity, anything)
+def close(a, b):
+  say("You can't close that.")
+
+@action
+@given(entity, a(closed, container))
+def close(a, b):
+  say("It's already closed.")
+
+@action
+@given(entity, a(opened, container))
+def close(a, b):
+  b["closed"] = True
+  say("You close the "+name(b)+".")
+  return True
 ```
 
-The lifecycle decorators are: 
+### lifecycle decorator
+
+The first decorator on an action declares the lifecycle that it is invoked in: 
 ```python
-@check #return False if the action has failed for this specification and is to be aborted
+#check returns True to succeed or False to abort the action
+@check 
+#the three cycles, at most one version will be invoked, but all three can co-exist
 @before 
-@action #the three cycles, only one of each will be evaluated, but all three can co-exist
+@action 
 @after
 ```
+
+### argument decorator
+
+```@given(player, a(located, thing), number)```
+
+The predicate decorator allow you to dispatch the action based on the arity count and predicate Truth of args.
+
+Predicates are simple boolean functions of one arg. They usually serve as type signatures and component existence checks. 
+
+[predicates.py](https://github.com/selfsame/mud.tilde.town/blob/master/src/predicates.py) has some composition functions that attempt to make predicates composable in a readable way. (```a, non, equals```  )
+
+Predicates are especially useful to dispatch based on *combinations* of components (rather than their solo existence). 
+
+
+You can release 'libraries' of actions without having to include patched versions of generic functions, and the end user can easily declare how these libraries interact.
+
 
 ## Calling actions
 ```actions.core``` provides the action calling functions:
@@ -27,21 +63,6 @@ act("actionname", *args)
 
 _act("actionname", *args)
 #routes the action, returning the a map with "before", "action", "after" keys with return values if they were dispatched
-```
-
-### Predicates
-[predicates.py](https://github.com/selfsame/mud.tilde.town/blob/master/src/predicates.py)
-action the @given declaration for functions to filter valid sets of arguments.  Basic predicates simply test for the presence of a component.  predicates.py has a few composing functions ('a', 'non') which may be of interest.
-
-```python
-@action
-@given(a("wandering", idle, entity), number)
-def update(a, delta):
-  loc = location(a)
-  dests = connected_rooms(loc)
-  dest = random.choice(dests)
-  if act("walk", a, dest):
-    a['acting']['ap'] = 20 + random.randint(1, 5)
 ```
 
 ## Organization
