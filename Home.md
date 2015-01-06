@@ -1,12 +1,14 @@
 # mud.tilde.town wiki
 
-**structure**
+## structure
 
 [server.py](server)
 
 [dialogue classes](dialogues)
 
 [account json format](accounts)
+
+## core concepts
 
 **entities and components**
 
