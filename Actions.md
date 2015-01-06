@@ -48,11 +48,6 @@ Predicates are simple boolean functions of one arg. They usually serve as type s
 
 [predicates.py](https://github.com/selfsame/mud.tilde.town/blob/master/src/predicates.py) has some composition functions that attempt to make predicates composable in a readable way. (```a, non, equals```  )
 
-Predicates are especially useful to dispatch based on *combinations* of components (rather than their solo existence). 
-
-
-You can release 'libraries' of actions without having to include patched versions of generic functions, and the end user can easily declare how these libraries interact.
-
 
 ## Calling actions
 ```actions.core``` provides the action calling functions:
@@ -76,3 +71,10 @@ from core import *
 The actions/__init__.py file will then need to import * from the submodule to make them available for use
 
 The order in which the submodules are imported and the functions are ordered is very important for how actions override each other.  Broad catch-alls should be placed on top, with a cascading hierarchy of refinements for edge cases.
+
+## Rational
+
+1. Dispatching functions by argument types/arity is a feature of many languages, and allows some useful design patterns.
+2. Entities are *combinations* of components. Predicate dispatch facilitates this. 
+3. Decentralization.  You can release 'libraries' of behavior without having to override generic functions, this means libraries can compose easily.
+4. Decoupled. If components change structure, predicates can be updated to preserve the semantic references.
