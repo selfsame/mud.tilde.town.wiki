@@ -16,7 +16,7 @@
 
 [component functions](components)
 
-** actions **
+**actions**
 
 [actions](actions)
 
@@ -25,6 +25,8 @@
 [verbs (player commands)](verbs)
 
 [scope](scope)
+
+## modules
 
 **the parse module**
 
