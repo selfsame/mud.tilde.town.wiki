@@ -18,6 +18,8 @@
 
 [component functions](components)
 
+[verbs (player commands)](verbs)
+
 **semantic game conventions**
 
 [scope](scope)
