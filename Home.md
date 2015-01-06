@@ -1,13 +1,3 @@
-# mud.tilde.town wiki
-
-## structure
-
-[server.py](server)
-
-[dialogue classes](dialogues)
-
-[account json format](accounts)
-
 ## core concepts
 
 **entities and components**
@@ -30,8 +20,18 @@
 
 ## modules
 
-**the parse module**
+[server.py](server)
+
+[dialogue.py](dialogues)
+
+colors.py
+
+### parse/
 
 [dice](dice)
 
 [string templates](templates)
+
+## other
+
+[account json format](accounts)
