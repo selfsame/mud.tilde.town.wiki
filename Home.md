@@ -14,13 +14,15 @@
 
 [data, entity datatypes, and entity instances](entities)
 
-[actions](actions)
-
 [component functions](components)
 
-[verbs (player commands)](verbs)
+** actions **
 
-**semantic game conventions**
+[actions](actions)
+
+**player input**
+
+[verbs (player commands)](verbs)
 
 [scope](scope)
 
