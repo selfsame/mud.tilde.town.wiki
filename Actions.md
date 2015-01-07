@@ -61,16 +61,12 @@ _act("actionname", *args)
 ```
 
 ## Organization
-
-action namespaces are placed in the actions module, and require the following import to be registered:
+actions require the following import to be registered:
 ```python
-import sys, os
-sys.path.append(os.path.join(os.path.dirname(__file__), '..'))
-from core import *
+from mud.core.actions import *
 ```
-The actions/__init__.py file will then need to import * from the submodule to make them available for use
 
-The order in which the submodules are imported and the functions are ordered is very important for how actions override each other.  Broad catch-alls should be placed on top, with a cascading hierarchy of refinements for edge cases.
+```mud.game.__init__.py``` declares the order of modules to load, which can be important for dispatching actions. Broad rules should be placed on top, with a cascading hierarchy of refinements for edge cases.
 
 ## Rational
 
