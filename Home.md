@@ -22,7 +22,9 @@
 
 core
 * [dialogue](dialogues)
-* [parse](dice)
+
+game
+
 
 [server.py](server)
 
