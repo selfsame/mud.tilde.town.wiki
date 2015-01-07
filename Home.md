@@ -1,5 +1,9 @@
 ## core concepts
 
+**actions (rules)**
+
+[actions](actions)
+
 **entities and components**
 
 [entity json format](json)
@@ -7,10 +11,6 @@
 [data, entity datatypes, and entity instances](entities)
 
 [component functions](components)
-
-**actions**
-
-[actions](actions)
 
 **player input**
 
