@@ -28,55 +28,6 @@ def check_scope(a):
   return inv + res
 ```
 
-## game.verbs 
-This module does some decent parsing using regex to find the verb, noun(s), strip articles, and find 'within' and 'adverb' connections between the predicates (the subject is basically always the player for input commands)
-
-Further refinements could make adding new patterns and parsed output formats more programatic.
-
-```python
-tests = ["look", "look at coin in the box", 
-"take the lamp inside of the box", 
-"look at the first locker inside the boat", 
-"put the second coin inside of the third cup"]
-
-print map(determine, tests)
-#[['look'],
-#['look', ['container', 'box'], ['noun', 'coin']], 
-#['take', ['container', 'box'], ['noun', 'lamp']], 
-#['look', ['container', 'boat'], ['noun', 'first locker']], 
-#['drop', ['noun', 'second coin'], ['noun', 'third cup']]]
-```
-
-Knowing a relational containment noun, we can narrow the scope with some pleasant results:
-```
-~ ~ a small treehouse. ~ ~
-It's tiny and crudely built.
-You see an open chest(containing a closed coin purse, a book and three coins).
-
-exits: down
-♥7/7►look purse
-you look at a closed coin purse inside the chest.
-<no desc>
-Inside it you see a coin.
-♥7/7►get coin in the purse
-you pick up the coin from inside the coin purse in the chest.
-
-♥7/7►inv
-You have a coin.
-
-♥7/7►a mouse walks in.
-put coin in chest
-you put the coin into an open chest the floor.
-
-♥7/7►look
-
-~ ~ a small treehouse. ~ ~
-It's tiny and crudely built.
-You see an open chest(containing a closed coin purse, a book and four coins).
-```
-
-
-
 
 
 
