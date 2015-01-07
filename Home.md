@@ -20,11 +20,11 @@
 
 ## modules
 * mud
-* * core
-* * * [dialogue](dialogues)
-* * * parse
-* * * * [dice](dice)
-* * * * [string templates](templates)
+*   core
+*     [dialogue](dialogues)
+*     parse
+*       [dice](dice)
+*       [string templates](templates)
 * [server.py](server)
 
 
