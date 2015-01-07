@@ -1,4 +1,4 @@
-account save data is json in the following format inside the ```players``` directory:
+account save data is json in the following format inside the ```save/accounts/``` directory:
 
 ```json
 {"name":"sam",
