@@ -19,13 +19,12 @@
 [scope](scope)
 
 ## modules
-* mud
-*   core
-*     [dialogue](dialogues)
-*     parse
-*       [dice](dice)
-*       [string templates](templates)
-* [server.py](server)
+
+core
+* [dialogue](dialogues)
+* [parse](dice)
+
+[server.py](server)
 
 
 ## other
