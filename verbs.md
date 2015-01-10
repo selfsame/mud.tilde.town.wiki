@@ -17,7 +17,7 @@ def sleep(a, b):
 
 ## input sentence structures
 
-verbs can have associated sentence structure patterns in the form of a regex string with special handlebar templates.
+verbs can have associated sentence structure patterns in the form of a regex string with handlebar templates to designate the object text to be resolved.
 
 You can register a structure for an existing verb like so:
 
