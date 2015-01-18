@@ -1,3 +1,5 @@
+# Somewhat outdated
+
 ## core concepts
 
 **actions (rules)**
