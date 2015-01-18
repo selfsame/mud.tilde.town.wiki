@@ -31,7 +31,7 @@ a tag returns a token ```{"noun":{"string":string}}```
 a tag with the form ```{1:text}``` will return a token ```{"text":string}```
 
 containment is currently hard coded in core.verbs, and likely to change.
-Input "foo in the bar inside qux" will construct a tag like:
+Input ```"foo in the bar inside qux"``` will construct a tag like:
 ```python
 {"string":"qux",
  "holder":{"string":"bar",
