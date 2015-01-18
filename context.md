@@ -40,8 +40,8 @@ understood.previous()
 call("print_for", entity, observer) 
 
 
-[verb] #prints verb form for subject viewed by observer
-[s][es] #prints s/es when subject is the observer of report
+[verb] #prints verb
+[s][es] #prints s/es when subject is not the observer of report
 
 
 [object]
