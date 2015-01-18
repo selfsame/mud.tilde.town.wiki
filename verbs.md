@@ -3,57 +3,23 @@ Verbs represent player commands.
 You can register a verb like this:
 ```python
 # register takes a name, regex, and optional map of special verb forms
-verbs.register("sleep", "sleep|doze|z", {"past":"slept", "progressive":"sleeping"})
-```
+bind.verb("sleep", "sleep|doze|z", {"past":"slept", "progressive":"sleeping"})
+bind.verb_pattern("sleep", "on|in|under{1}","{1}")
 
-Player commands that match a verb regex will call the verb name as an action.
+```core.verbs.determine(string)``` will attempt to match the player input to a verb, then a verb_pattern.  
+A list of 'tokens' will be returned.  The ```standard.player.input``` module makes use of this to contruct a scope list of entities and resolve tokens.
 
+```standard.player.input``` will call a function of the same name as the verb, with arguments of the player and the resolved objects.  This is a rather important concept of the standard game libraries, and it's worth taking a look at [game/standard/player/input.py](https://github.com/selfsame/mud.tilde.town/blob/master/mud/game/standard/player/input.py) and [game/standard/scope.py](https://github.com/selfsame/mud.tilde.town/blob/master/mud/game/standard/scope.py)
+
+example of a rule for the 'sleep' verb
 ```python
-@after
-@given(player, supporter)
+@given("player", "supporter")
 def sleep(a, b):
-  say("You go to sleep on", act("indefinate_name", b))
+  report("[Subject] go[es] to sleep on [object].")
 ```
 
-## input sentence structures
+## verb token structures
 
-verbs can have associated sentence structure patterns in the form of a regex string with handlebar templates to designate the object text to be resolved.
-
-You can register a structure for an existing verb like so:
-
-```python
-#args are verb name and 1-n patterns
-verbs.register_structure("shoot", "{1}with|using{2}","{2}at{1}", "{1}")
-```
 The tokens indicate the arg index of the noun.
 
 The token form ```{2:text}``` will capture part of the input as a string instead of resolving an entity.
-
-The first argument for verb actions is the subject (usually the player unless called programmatically).
-
-## setting the scope for noun comprehension
-
-Once player input has been tokenized, the noun strings are matched against a list of entities called 'scope'.
-(In the demo project, scope is usually a list of things in the same room.) 
-
-Scope determination can be determined using the ```scope_while``` actions, which should return lists.
-
-```python
-@action
-@given(player, equals("sleep"))
-def scope_while(e, a):
-  return contents_of(location(e))
-```
-
-You can also get scope for specific arguments with actions named ```scope_0_while``` (the middle number is the argument index you are determining scope for).
-
-```python
-@action
-@given(player, equals("drop"))
-def scope_1_while(e, a):
-  return act("check_inventory_scope", e) 
-```
-
-### verb?
-
-```predicates.verb``` will return true for names of registered verbs.
