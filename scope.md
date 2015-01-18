@@ -1,56 +1,11 @@
-## scope, as game specific locality 
+# scope
+### a list of entities for a game specific locality 
 
-Inform7 has a defined scope behind every action.  The subject(first arg) is implicit, and things like the room and it's contents are also available to modify action dispatch or action evaluation.
+## contextual scope
+```context.understood.scope()``` gets or sets the contextual scope, this is currently used to filter player entities for ```report``` calls, but may be useful for general purpose systems.
 
-For now, we're not putting any 'shadow scope' behind the action calls.  Scope should be determined as needed, using provided arguments (extra arguments are easily used to flavor things like the current action name, location, etc.).
+## verb invokation scope
 
-Separate actions can also be invoked with a scope collection as an argument.
+This scope is a ```game/``` construct, the result of recursive dispatching based on the player, verb, and object argument index. It's used to get the initial collection of entities to try to resolve inputted object strings against.
 
-Scope itself is currently the result of recursive action cascades. Usually they are used to get lists to search when matching player input nouns, but handle other scoping (think determining what items to list when describing a collection)
-
-```python
-@action
-@given(player, equals("walk"))
-def check_scope_while(e, a):
-  return the(location(e),"exits").keys()
-
-@action
-@given(player, equals("drop"))
-def check_scope_while(e, a):
-  return act("check_inventory_scope", e) 
-
-@action
-@given(player)
-def check_scope(a):
-  inv = act("check_inventory_scope", a) 
-  loc = location(a)
-  res = act("check_scope", a, loc)
-  return inv + res
-```
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+The current iplementation of this is in [game/standard/player/input.py](https://github.com/selfsame/mud.tilde.town/blob/master/mud/game/standard/player/input.py) and [game/standard/scope.py](https://github.com/selfsame/mud.tilde.town/blob/master/mud/game/standard/scope.py)
