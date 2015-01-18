@@ -18,7 +18,8 @@ def divide(a, b):
 
 For general purpose use, predicates can serve as a type signature. ```mud.core``` includes the standard type predicates:
 ```
-anything number integer string function sequential dictionary module undefined empty
+anything number integer string function 
+sequential dictionary module undefined empty
 ```
 
 ## composition
