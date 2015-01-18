@@ -1,15 +1,15 @@
 
 ## core concepts
 
-**actions (rules)**
+[function dispatching](rules)
 
-[actions](actions) **outdated!**
+[predicates](predicates)
 
 **entities and components**
 
-[entity json format](json)
-
 [data, entity datatypes, and entity instances](entities)
+
+[entity json format](json)
 
 [component functions](components)
 
@@ -19,17 +19,19 @@
 
 [scope](scope)
 
-## modules
+[adjectives](adjectives)
 
-core
-* [dialogue](dialogues)
+[kinds](kinds)
 
-game
+## core modules
 
+[context (reporting templates)](context)
 
-[server.py](server)
+[dialogue](dialogues)
 
 
 ## other
+
+[server.py](server)
 
 [account json format](accounts)
