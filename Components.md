@@ -1,4 +1,4 @@
-Components can declare lifecycle functions for transforming their values by using the following decorators.
+Components can declare lifecycle functions for transforming their values by using the following decorators. Note that the arguments are the component values, meant to be transformed and returned.
 ```
 @construct
 def foo(v): return v
