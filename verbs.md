@@ -1,11 +1,15 @@
-Verbs represent player commands.
+## Verbs represent player commands.
 
-You can register a verb like this:
+Verbs are bound as shown::
 ```python
-# register takes a name, regex, and optional map of special verb forms
+#takes name, regex, and optional map of special verb forms
 bind.verb("sleep", "sleep|doze|z", {"past":"slept", "progressive":"sleeping"})
+
+#takes name, and 1-n pattern args (can be called multiple times)
 bind.verb_pattern("sleep", "on|in|under{1}","{1}")
 ```
+
+## input string resolution
 
 ```core.verbs.determine(string)``` will attempt to match the player input to a verb, then a verb_pattern.  
 A list of 'tokens' will be returned.  The ```standard.player.input``` module makes use of this to contruct a scope list of entities and resolve tokens.
@@ -19,8 +23,23 @@ def sleep(a, b):
   report("[Subject] go[es] to sleep on [object].")
 ```
 
-## verb token structures
+## token structures
+the verb_pattern bracket tags dictate how an input string is divided into objects, and have a form ```{1} {2}```etc.  This allows special object ordering, as in ```shoot "{1}with{2}" or "{2}at{1}"```.
 
-The tokens indicate the arg index of the noun.
+### token forms
+a tag returns a token ```{"noun":{"string":string}}```
+a tag with the form ```{1:text}``` will return a token ```{"text":string}```
 
-The token form ```{2:text}``` will capture part of the input as a string instead of resolving an entity.
+containment is currently hard coded in core.verbs, and likely to change.
+Input "foo in the bar inside qux" will construct a tag like:
+```python
+{"string":"qux",
+ "holder":{"string":"bar",
+           "holder":{"noun":{"string":"foo"}}}}
+```
+
+If containment is not wanted, you can capture containment between pattern tags: 
+```python
+bind.verb_pattern("drop", "{1}inside (of)?|in(to)?{2}")
+```
+
