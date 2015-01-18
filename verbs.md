@@ -5,6 +5,7 @@ You can register a verb like this:
 # register takes a name, regex, and optional map of special verb forms
 bind.verb("sleep", "sleep|doze|z", {"past":"slept", "progressive":"sleeping"})
 bind.verb_pattern("sleep", "on|in|under{1}","{1}")
+```
 
 ```core.verbs.determine(string)``` will attempt to match the player input to a verb, then a verb_pattern.  
 A list of 'tokens' will be returned.  The ```standard.player.input``` module makes use of this to contruct a scope list of entities and resolve tokens.
