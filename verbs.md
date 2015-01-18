@@ -43,3 +43,4 @@ If containment is not wanted, you can capture containment between pattern tags:
 bind.verb_pattern("drop", "{1}inside (of)?|in(to)?{2}")
 ```
 
+NOTE: all articles are stripped during tokenization
