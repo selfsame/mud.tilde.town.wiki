@@ -1,10 +1,9 @@
-# Somewhat outdated
 
 ## core concepts
 
 **actions (rules)**
 
-[actions](actions)
+[actions](actions) **outdated!**
 
 **entities and components**
 
